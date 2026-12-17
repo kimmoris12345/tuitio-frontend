@@ -5,6 +5,7 @@ import "./globals.css";
 import { WalletProvider } from "@/components/WalletProvider";
 import { WalletButton } from "@/components/WalletButton";
 import { BackendStatus } from "@/components/BackendStatus";
+import { siteUrl } from "@/lib/brand";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,9 +18,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: siteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   title: "Tuitio — milestone-gated tuition escrow on Stellar",
   description:
     "Sponsors fund school terms into escrow. Money releases only to verified institutions, one term at a time.",
+  openGraph: { type: "website", siteName: "Tuitio" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
