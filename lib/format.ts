@@ -1,4 +1,5 @@
 // Formatting helpers shared across pages and components.
+import { t } from "./i18n";
 
 export function shortAddress(address: string, size = 4): string {
   if (address.length <= size * 2 + 3) return address;
@@ -17,17 +18,17 @@ export function formatTimestamp(seconds: number): string {
 }
 
 export const GRANT_STATUS_LABEL: Record<string, string> = {
-  active: "Active",
-  completed: "Completed",
-  cancelled: "Cancelled",
+  active: t("grantStatus.active"),
+  completed: t("grantStatus.completed"),
+  cancelled: t("grantStatus.cancelled"),
 };
 
 export const TERM_STATUS_LABEL: Record<string, string> = {
-  pending: "Awaiting attestation",
-  attested: "Attested — dispute window open",
-  disputed: "Disputed — awaiting resolution",
-  released: "Released to institution",
-  refunded: "Refunded to sponsor",
+  pending: t("termStatus.pending"),
+  attested: t("termStatus.attested"),
+  disputed: t("termStatus.disputed"),
+  released: t("termStatus.released"),
+  refunded: t("termStatus.refunded"),
 };
 
 // Colours are theme tokens defined in app/globals.css.
@@ -51,8 +52,8 @@ export function countdownTo(unixSeconds: number, nowMs: number): string | null {
   const hours = Math.floor((minutes % (60 * 24)) / 60);
   const mins = minutes % 60;
 
-  if (days > 0) return `${days}d ${hours}h`;
-  if (hours > 0) return `${hours}h ${mins}m`;
-  if (mins > 0) return `${mins}m`;
-  return "under a minute";
+  if (days > 0) return t("countdown.daysHours", { days, hours });
+  if (hours > 0) return t("countdown.hoursMinutes", { hours, minutes: mins });
+  if (mins > 0) return t("countdown.minutes", { minutes: mins });
+  return t("countdown.underAMinute");
 }

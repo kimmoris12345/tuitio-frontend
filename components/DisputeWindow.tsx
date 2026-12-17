@@ -6,6 +6,7 @@
 
 import { useEffect, useState } from "react";
 import { countdownTo } from "@/lib/format";
+import { t } from "@/lib/i18n";
 
 export function DisputeWindow({ releaseAfter }: { releaseAfter: number }) {
   const [now, setNow] = useState<number | null>(null);
@@ -25,20 +26,20 @@ export function DisputeWindow({ releaseAfter }: { releaseAfter: number }) {
 
   if (!releaseAfter) return null;
   if (now === null) {
-    return <span className="text-xs text-neutral-500">dispute window…</span>;
+    return <span className="text-xs text-neutral-500">{t("disputeWindow.loading")}</span>;
   }
 
   const left = countdownTo(releaseAfter, now);
   if (!left) {
     return (
       <span className="rounded-full bg-status-releasable-bg px-2 py-0.5 text-xs text-status-releasable">
-        window closed — releasable
+        {t("disputeWindow.closed")}
       </span>
     );
   }
   return (
     <span className="rounded-full bg-status-attested-bg px-2 py-0.5 text-xs text-status-attested">
-      {left} left to dispute
+      {t("disputeWindow.left", { time: left })}
     </span>
   );
 }

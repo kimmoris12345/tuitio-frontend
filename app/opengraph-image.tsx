@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
 import { BRAND, SHARE_IMAGE_SIZE } from "@/lib/brand";
+import { t } from "@/lib/i18n";
 
-export const alt = "Tuitio — milestone-gated tuition escrow on Stellar";
+export const alt = t("app.title");
 export const size = SHARE_IMAGE_SIZE;
 export const contentType = "image/png";
 
@@ -37,10 +38,10 @@ export default function OpenGraphImage() {
           >
             <div style={{ width: 52, height: 92, borderRadius: 8, background: BRAND.ink }} />
           </div>
-          <div style={{ fontSize: 150 }}>Tuitio</div>
+          <div style={{ fontSize: 150 }}>{t("app.name")}</div>
         </div>
         <div style={{ marginTop: 56, fontSize: 40, color: BRAND.muted }}>
-          milestone-gated tuition escrow on Stellar
+          {t("app.tagline")}
         </div>
       </div>
     ),
