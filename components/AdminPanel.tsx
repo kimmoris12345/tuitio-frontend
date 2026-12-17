@@ -233,14 +233,14 @@ export function AdminPanel() {
                 <button
                   onClick={() => setConfirming(releaseKey)}
                   disabled={busy}
-                  className="rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-emerald-500 disabled:opacity-40"
+                  className="rounded-md bg-emerald-700 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-emerald-800 disabled:opacity-40"
                 >
                   Pay the institution
                 </button>
                 <button
                   onClick={() => setConfirming(refundKey)}
                   disabled={busy}
-                  className="rounded-md bg-sky-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-sky-500 disabled:opacity-40"
+                  className="rounded-md bg-sky-700 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-sky-800 disabled:opacity-40"
                 >
                   Refund the sponsor
                 </button>

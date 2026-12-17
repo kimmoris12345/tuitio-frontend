@@ -30,12 +30,13 @@ export const TERM_STATUS_LABEL: Record<string, string> = {
   refunded: "Refunded to sponsor",
 };
 
+// Colours are theme tokens defined in app/globals.css.
 export const TERM_STATUS_STYLE: Record<string, string> = {
-  pending: "bg-neutral-800 text-neutral-300",
-  attested: "bg-amber-500/15 text-amber-300",
-  disputed: "bg-red-500/15 text-red-300",
-  released: "bg-emerald-500/15 text-emerald-300",
-  refunded: "bg-sky-500/15 text-sky-300",
+  pending: "bg-status-pending-bg text-status-pending",
+  attested: "bg-status-attested-bg text-status-attested",
+  disputed: "bg-status-disputed-bg text-status-disputed",
+  released: "bg-status-released-bg text-status-released",
+  refunded: "bg-status-refunded-bg text-status-refunded",
 };
 
 /// Renders the time left until a unix timestamp as a coarse countdown.

@@ -31,13 +31,13 @@ export function DisputeWindow({ releaseAfter }: { releaseAfter: number }) {
   const left = countdownTo(releaseAfter, now);
   if (!left) {
     return (
-      <span className="rounded-full bg-sky-500/15 px-2 py-0.5 text-xs text-sky-300">
+      <span className="rounded-full bg-status-releasable-bg px-2 py-0.5 text-xs text-status-releasable">
         window closed — releasable
       </span>
     );
   }
   return (
-    <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs text-amber-300">
+    <span className="rounded-full bg-status-attested-bg px-2 py-0.5 text-xs text-status-attested">
       {left} left to dispute
     </span>
   );

@@ -104,7 +104,7 @@ export function SweepDueButton({
           type="button"
           onClick={handleSweep}
           disabled={!address || count === 0 || busy}
-          className="rounded-md bg-sky-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-sky-500 disabled:opacity-40"
+          className="rounded-md bg-sky-700 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-sky-800 disabled:opacity-40"
         >
           {busy ? progress : `Release all due (${count})`}
         </button>
