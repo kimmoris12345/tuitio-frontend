@@ -15,6 +15,7 @@ export const en = {
   "nav.portfolio": "My grants",
   "nav.institution": "Institution",
   "nav.admin": "Disputes",
+  "nav.help": "Help",
 
   "common.loading": "Loading…",
   "common.cancel": "Cancel",
@@ -243,4 +244,46 @@ export const en = {
   "error.globalBody": "The app hit an unexpected error. Please try again.",
   "error.ref": "ref: {digest}",
   "error.retry": "Try again",
+
+  "help.title": "Help and FAQ",
+  "help.description": "How Tuitio's escrow, attestation, dispute windows and roles work.",
+  "help.intro": "Tuition money is held by a smart contract and paid out one term at a time. This page explains who can do what, and when.",
+  "help.rolesTitle": "Who does what?",
+  "help.role.sponsor.name": "Sponsor",
+  "help.role.sponsor.body":
+    "Funds grants, can dispute an attested term before the window closes, and can cancel between terms.",
+  "help.role.institution.name": "Institution",
+  "help.role.institution.body":
+    "Registers itself, and once verified can be named in grants. Attests completed terms and receives the payments.",
+  "help.role.registry.name": "Registry admin",
+  "help.role.registry.body":
+    "Verifies and suspends institutions. Anyone can register, but only verified institutions can be funded.",
+  "help.role.escrow.name": "Escrow admin",
+  "help.role.escrow.body":
+    "Decides disputed terms. This is a separate role from the registry admin.",
+  "help.escrow.question": "How does the escrow work?",
+  "help.escrow.answer1":
+    "A sponsor creates a grant for a student at a verified institution and chooses an amount per term and a number of terms. The full total moves from the sponsor's wallet into the escrow contract straight away.",
+  "help.escrow.answer2":
+    "Terms settle one at a time, in order. The student is recorded on the grant but can never receive or move the money: it only goes to the institution's registered payout address, or back to the sponsor.",
+  "help.attestation.question": "What is attestation?",
+  "help.attestation.answer1":
+    "When the student has completed a term, the institution attests to it on-chain. Attesting moves no money. It marks the term as claimed and starts the dispute window.",
+  "help.window.question": "What is the dispute window?",
+  "help.window.answer1":
+    "It is the time the sponsor has to object to an attested term. Its length is fixed when the escrow contract is set up; on the testnet demo it is 7 days.",
+  "help.window.answer2":
+    "If the sponsor does not object in time, the term can be released to the institution. Anyone can send that transaction, so no single person can hold up a payment that is due. “Release all due” on the dashboard settles up to 20 grants in one transaction.",
+  "help.dispute.question": "What happens if a term is disputed?",
+  "help.dispute.answer1":
+    "The term's funds are frozen until the escrow admin decides: either pay the institution or refund the sponsor. The decision is final, and the grant moves on to the next term.",
+  "help.cancel.question": "Can a sponsor get the money back?",
+  "help.cancel.answer1":
+    "A sponsor can cancel a grant while the current term is still awaiting attestation, and receives every unsettled term back. Once a term is attested or disputed, the grant cannot be cancelled until that term is settled.",
+  "help.suspended.question": "What if an institution is suspended?",
+  "help.suspended.answer1":
+    "Payments to a suspended institution are blocked. If an attested term is still inside its dispute window, the sponsor can dispute it and the escrow admin can refund it. If the window has already closed, the term stays in escrow until the institution is verified again.",
+  "help.start.question": "What do I need to take part?",
+  "help.start.answer1":
+    "The Freighter wallet extension, set to the Stellar testnet. Sponsors also need enough of the tuition token to fund every term of the grant.",
 } as const;

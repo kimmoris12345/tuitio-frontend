@@ -40,13 +40,14 @@ export default function RootLayout({
                 <Link href="/" className="font-semibold tracking-tight">
                   {t("app.name")}
                 </Link>
-                <div className="flex gap-4 text-sm text-neutral-400">
+                <div className="flex flex-wrap gap-4 text-sm text-neutral-400">
                   <Link href="/" className="hover:text-neutral-100">{t("nav.dashboard")}</Link>
                   <Link href="/institutions" className="hover:text-neutral-100">{t("nav.institutions")}</Link>
                   <Link href="/sponsor" className="hover:text-neutral-100">{t("nav.sponsor")}</Link>
                   <Link href="/portfolio" className="hover:text-neutral-100">{t("nav.portfolio")}</Link>
                   <Link href="/institution" className="hover:text-neutral-100">{t("nav.institution")}</Link>
                   <Link href="/admin" className="hover:text-neutral-100">{t("nav.admin")}</Link>
+                  <Link href="/help" className="hover:text-neutral-100">{t("nav.help")}</Link>
                 </div>
               </div>
               <WalletButton />
