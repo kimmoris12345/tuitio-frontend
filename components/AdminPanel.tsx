@@ -18,6 +18,8 @@ import { env } from "@/lib/env";
 import { formatTimestamp, shortAddress } from "@/lib/format";
 import { fallbackTokenMetadata, formatTokenAmount } from "@/lib/token";
 import { t, tRich } from "@/lib/i18n";
+import { CopyButton } from "./CopyButton";
+import { TokenAmount } from "./TokenAmount";
 
 interface Disputed {
   grant: Grant;
@@ -172,21 +174,23 @@ export function AdminPanel() {
                 {t("common.grantTerm", { grant: grant.grant_id, term: term.term_index })}
               </span>
               <span className="font-mono text-sm">
-                {formattedAmount}
+                <TokenAmount amount={grant.term_amount} metadata={grantToken} />
               </span>
             </div>
 
             <dl className="mt-3 grid grid-cols-1 gap-1 text-xs text-neutral-400 sm:grid-cols-2">
               <div>
                 <dt className="inline">{t("admin.sponsorLabel")} </dt>
-                <dd className="inline font-mono text-neutral-300">
+                <dd className="inline-flex items-center gap-1 font-mono text-neutral-300">
                   {shortAddress(grant.sponsor, 6)}
+                  <CopyButton value={grant.sponsor} label="Copy sponsor address" />
                 </dd>
               </div>
               <div>
                 <dt className="inline">{t("admin.institutionLabel")} </dt>
-                <dd className="inline font-mono text-neutral-300">
+                <dd className="inline-flex items-center gap-1 font-mono text-neutral-300">
                   {shortAddress(grant.institution, 6)}
+                  <CopyButton value={grant.institution} label="Copy institution address" />
                 </dd>
               </div>
               <div>

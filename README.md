@@ -16,8 +16,9 @@ through the Soroban contracts via a Freighter wallet.
 
 ## Pages
 
-- **Dashboard** — protocol stats, grants with escrowed amounts, live activity
-  feed from the indexer.
+- **Dashboard** — protocol stats, grants with escrowed amounts (filterable by
+  sponsor, institution and status, searchable, and sortable by newest, most
+  funded or most overdue), live activity feed from the indexer.
 - **Grant detail** — per-term timeline (pending → attested → released /
   disputed → refunded) with role-gated actions: the institution attests, the
   sponsor disputes or cancels, and release is permissionless once the dispute
@@ -75,6 +76,21 @@ devstack first (`go run ./cmd/devstack` in tuitio-backend), then this app with
 Wallet actions need the [Freighter](https://freighter.app) extension on
 Stellar testnet. The wallet must hold the tuition token (wrapped XLM via the
 SAC on testnet).
+
+## Tests
+
+```bash
+pnpm test
+```
+
+Vitest covers the pure `lib/` helpers, the `SweepDueButton` multi-batch flow
+(with a mocked escrow client), the `/api/[...path]` proxy route, the PWA
+manifest, and markup snapshots for the dashboard, grant detail and portfolio
+pages. Update the page snapshots with `pnpm test -- -u` after intended UI
+changes.
+
+The app ships a web manifest and icon set, so it can be installed as a
+standalone app from a Chromium-based browser.
 
 ## Deployment
 

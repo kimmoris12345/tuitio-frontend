@@ -10,8 +10,9 @@ import { useTokenMetadata } from "./useTokenMetadata";
 import { escrowClient } from "@/lib/contracts";
 import { api, type Institution } from "@/lib/api";
 import { env } from "@/lib/env";
-import { formatTokenAmount, tokenInputStep, toSmallestUnit } from "@/lib/token";
+import { tokenInputStep, toSmallestUnit } from "@/lib/token";
 import { t, tRich } from "@/lib/i18n";
+import { TokenAmount } from "./TokenAmount";
 
 export function CreateGrantForm() {
   const { address, connecting } = useWallet();
@@ -145,11 +146,15 @@ export function CreateGrantForm() {
       </div>
       <div className="rounded-md bg-neutral-900/70 p-3 text-sm">
         {tRich("createGrant.total", {
-          total: <span className="font-mono">{formatTokenAmount(totalSmallest, token)}</span>,
+          total: (
+            <span className="font-mono">
+              <TokenAmount amount={totalSmallest} metadata={token} />
+            </span>
+          ),
         })}
         <div className="text-[11px] text-neutral-500">
-          {t("createGrant.perTerm", {
-            amount: formatTokenAmount(Number(perTermSmallest), token),
+          {tRich("createGrant.perTerm", {
+            amount: <TokenAmount amount={Number(perTermSmallest)} metadata={token} />,
           })}
         </div>
       </div>

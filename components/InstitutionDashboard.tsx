@@ -11,12 +11,10 @@ import { useTokenMetadataMap } from "./useTokenMetadata";
 import { escrowClient } from "@/lib/contracts";
 import { api, type Institution } from "@/lib/api";
 import { env } from "@/lib/env";
-import {
-  fallbackTokenMetadata,
-  formatTokenAmount,
-  formatTokenTotals,
-} from "@/lib/token";
+import { fallbackTokenMetadata, formatTokenTotals } from "@/lib/token";
 import { t, tCode, tRich } from "@/lib/i18n";
+import { CopyButton } from "./CopyButton";
+import { TokenAmount } from "./TokenAmount";
 
 export function InstitutionDashboard() {
   const { address, connect, connecting } = useWallet();
@@ -127,9 +125,14 @@ export function InstitutionDashboard() {
               {tCode("institutionStatus", me.status)}
             </span>
           </div>
-          <p className="mt-2 text-xs text-neutral-400">
+          <p className="mt-2 inline-flex flex-wrap items-center gap-1 text-xs text-neutral-400">
             {tRich("institution.paidTo", {
-              payout: <span className="font-mono text-neutral-300">{me.payout}</span>,
+              payout: (
+                <>
+                  <span className="font-mono text-neutral-300">{me.payout}</span>
+                  <CopyButton value={me.payout} label="Copy payout address" />
+                </>
+              ),
             })}
           </p>
           {me.status !== "verified" && (
@@ -166,8 +169,8 @@ export function InstitutionDashboard() {
                     {t("common.grantTerm", { grant: r.grant.grant_id, term: term.term_index })}
                   </div>
                   <div className="text-xs text-neutral-400">
-                    {t("institution.releases", {
-                      amount: formatTokenAmount(r.grant.term_amount, grantToken),
+                    {tRich("institution.releases", {
+                      amount: <TokenAmount amount={r.grant.term_amount} metadata={grantToken} />,
                     })}
                   </div>
                 </div>

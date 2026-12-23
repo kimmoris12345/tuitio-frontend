@@ -9,6 +9,7 @@
 
 import { useEffect, useState } from "react";
 import { explorerTxUrl } from "@/lib/env";
+import { CopyButton } from "./CopyButton";
 import {
   type TxPhase,
   isTerminalPhase,
@@ -88,14 +89,17 @@ export function TxResult({
         {phase === "pending" && <Spinner />}
         {phaseMessage(phase)}
       </p>
-      <a
-        href={explorerTxUrl(hash)}
-        target="_blank"
-        rel="noreferrer"
-        className="font-mono text-sky-400 underline decoration-dotted hover:text-sky-300"
-      >
-        {t("tx.viewOnExplorer", { hash: hash.slice(0, 16) })}
-      </a>
+      <div className="flex items-center gap-2">
+        <a
+          href={explorerTxUrl(hash)}
+          target="_blank"
+          rel="noreferrer"
+          className="font-mono text-sky-400 underline decoration-dotted hover:text-sky-300"
+        >
+          {t("tx.viewOnExplorer", { hash: hash.slice(0, 16) })}
+        </a>
+        <CopyButton value={hash} label="Copy transaction hash" />
+      </div>
     </div>
   );
 }
