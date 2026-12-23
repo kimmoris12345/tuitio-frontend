@@ -7,6 +7,7 @@ import { env } from "@/lib/env";
 import { CopyButton } from "./CopyButton";
 import { TokenAmount } from "./TokenAmount";
 import { useTokenMetadata } from "./useTokenMetadata";
+import { VirtualList } from "./VirtualList";
 
 function GrantCreatedAmount({ payload }: { payload: Record<string, unknown> }) {
   const tokenId =
@@ -47,9 +48,15 @@ export function ActivityFeed({ activity }: { activity: Activity[] }) {
     return <p className="text-sm text-neutral-400">{t("activity.empty")}</p>;
   }
   return (
-    <ul className="divide-y divide-neutral-800">
-      {activity.map((a, i) => (
-        <li key={`${a.ledger}-${a.tx_hash}-${i}`} className="py-3">
+    <VirtualList
+      as="ul"
+      items={activity}
+      className="divide-y divide-neutral-800"
+      estimateSize={72}
+      maxHeight={560}
+      getKey={(a, i) => `${a.ledger}-${a.tx_hash}-${i}`}
+      renderItem={(a) => (
+        <li className="py-3">
           <div className="flex items-center justify-between gap-2">
             <span className="text-sm">{tCode("activity", a.event)}</span>
             <span className="inline-flex items-center gap-2 font-mono text-xs text-neutral-500">
@@ -67,7 +74,7 @@ export function ActivityFeed({ activity }: { activity: Activity[] }) {
             {a.event === "grant_created" && <GrantCreatedAmount payload={a.payload} />}
           </div>
         </li>
-      ))}
-    </ul>
+      )}
+    />
   );
 }

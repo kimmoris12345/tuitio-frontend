@@ -1,5 +1,6 @@
 import { SponsorPortfolio } from "@/components/SponsorPortfolio";
 import { t } from "@/lib/i18n";
+import { SponsorSettlementAlert } from "@/components/SponsorSettlementAlert";
 
 export const metadata = {
   title: `${t("portfolio.title")} — ${t("app.name")}`,
@@ -15,6 +16,7 @@ export default function PortfolioPage() {
           {t("portfolio.intro")}
         </p>
       </div>
+      <SponsorSettlementAlert />
       <SponsorPortfolio />
     </div>
   );

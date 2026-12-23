@@ -20,6 +20,7 @@ import {
   type SweepSummary,
 } from "@/lib/sweep";
 import { t, tPlural, tRich } from "@/lib/i18n";
+import { useOnlineStatus } from "@/lib/useOnlineStatus";
 
 interface CompletedSweep extends SweepSummary {
   submittedIds: number[];
@@ -32,6 +33,7 @@ export function SweepDueButton({
 }) {
   const router = useRouter();
   const { address, connect, connecting } = useWallet();
+  const online = useOnlineStatus();
   const [dueIds, setDueIds] = useState<number[]>(initialDueGrantIds);
   const [progress, setProgress] = useState<string | null>(null);
   const [summary, setSummary] = useState<CompletedSweep | null>(null);
@@ -108,8 +110,8 @@ export function SweepDueButton({
         <button
           type="button"
           onClick={handleSweep}
-          disabled={!address || count === 0 || busy}
-          className="rounded-md bg-sky-700 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-sky-800 disabled:opacity-40"
+          disabled={!address || count === 0 || busy || !online}
+          className="rounded-md bg-sky-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-sky-500 disabled:opacity-40"
         >
           {busy ? progress : t("sweep.releaseAll", { count })}
         </button>
@@ -125,7 +127,13 @@ export function SweepDueButton({
           </button>
         )}
 
-        {count > MAX_SWEEP_BATCH && (
+        {!online && (
+        <span className="text-xs text-amber-300">
+          Offline — settlement is disabled until connectivity returns.
+        </span>
+      )}
+
+      {count > MAX_SWEEP_BATCH && (
           <span className="text-xs text-neutral-400">
             {t("sweep.batched", { batches: batchesCount, size: MAX_SWEEP_BATCH })}
           </span>
