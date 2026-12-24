@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
 import { api, ApiError } from "@/lib/api";
 import { formatTimestamp, GRANT_STATUS_LABEL, shortAddress } from "@/lib/format";
-import { getTokenMetadata } from "@/lib/token";
+import { fallbackTokenMetadata, getTokenMetadata } from "@/lib/token";
 import { TermsTimeline } from "@/components/TermsTimeline";
 import { GrantActions } from "@/components/GrantActions";
 import { t } from "@/lib/i18n";
+import { GrantProgress } from "@/components/GrantProgress";
 import { CopyButton } from "@/components/CopyButton";
 import { OfflineRecorder } from "@/components/OfflineRecorder";
 import { TokenAmount, TokenLogo } from "@/components/TokenAmount";
@@ -33,7 +34,10 @@ export default async function GrantDetail({
   const [terms, institution, token] = await Promise.all([
     api.terms(grantId).catch(() => []),
     api.institution(grant.institution).catch(() => null),
-    getTokenMetadata(grant.token),
+    // Token metadata must never fail the grant page: resolveTokenMetadata already
+    // degrades to env defaults on a read error, and this guards the unexpected so
+    // the page still renders amounts (with fallback precision) rather than erroring.
+    getTokenMetadata(grant.token).catch(() => fallbackTokenMetadata()),
   ]);
 
   const total = grant.term_amount * grant.terms_total;
@@ -68,6 +72,10 @@ export default async function GrantDetail({
           </div>
           <div className="mt-1 text-xs text-neutral-400">{t("common.stillInEscrow")}</div>
         </div>
+      </section>
+
+      <section className="rounded-lg border border-neutral-800 bg-neutral-900/50 p-4">
+        <GrantProgress grant={grant} token={token} />
       </section>
 
       <section className="grid gap-2 rounded-lg border border-neutral-800 bg-neutral-900/50 p-4 text-sm">

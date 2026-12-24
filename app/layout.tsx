@@ -4,6 +4,7 @@ import "./globals.css";
 import { WalletProvider } from "@/components/WalletProvider";
 import { SiteNav } from "@/components/SiteNav";
 import { BackendStatus } from "@/components/BackendStatus";
+import { TestnetBanner } from "@/components/TestnetBanner";
 import {
   OfflineIndicator,
   ServiceWorkerRegistrar,
@@ -61,6 +62,7 @@ export default function RootLayout({
     <html lang={locale} className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full bg-neutral-950 text-neutral-100">
         <WalletProvider>
+          <TestnetBanner />
           <ServiceWorkerRegistrar />
           <OfflineIndicator />
           <BackendStatus />
