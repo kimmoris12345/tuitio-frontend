@@ -192,7 +192,7 @@ export function InstitutionDashboard() {
                 <button
                   onClick={() => attest(r.grant.grant_id, term.term_index)}
                   disabled={pending !== null || me?.status !== "verified" || !online}
-                  className="rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-emerald-500 disabled:opacity-40"
+                  className="rounded-md bg-emerald-700 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-emerald-800 disabled:opacity-40"
                 >
                   {pending === key ? t("wallet.confirm") : t("institution.attest")}
                 </button>

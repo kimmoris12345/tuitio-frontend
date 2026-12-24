@@ -84,7 +84,7 @@ export function GrantActions({ grant, terms }: { grant: Grant; terms: Term[] }) 
       <div className="flex flex-wrap gap-2">
         {canAttest && (
           <button
-            className={`${button} bg-emerald-600 text-white hover:bg-emerald-500`}
+            className={`${button} bg-emerald-700 text-white hover:bg-emerald-800`}
             disabled={pending !== null || !online}
             onClick={() => invoke("attest", "attest_term", { grant_id: grant.grant_id, term_index: currentTerm.term_index })}
           >
@@ -93,7 +93,7 @@ export function GrantActions({ grant, terms }: { grant: Grant; terms: Term[] }) 
         )}
         {canDispute && (
           <button
-            className={`${button} bg-red-600 text-white hover:bg-red-500`}
+            className={`${button} bg-red-700 text-white hover:bg-red-800`}
             disabled={pending !== null || !online}
             onClick={() => invoke("dispute", "dispute_term", { grant_id: grant.grant_id, term_index: currentTerm.term_index })}
           >
@@ -102,7 +102,7 @@ export function GrantActions({ grant, terms }: { grant: Grant; terms: Term[] }) 
         )}
         {canRelease && (
           <button
-            className={`${button} bg-sky-600 text-white hover:bg-sky-500`}
+            className={`${button} bg-sky-700 text-white hover:bg-sky-800`}
             disabled={pending !== null || !online}
             onClick={() => invoke("release", "release_term", { grant_id: grant.grant_id, term_index: currentTerm.term_index })}
           >
